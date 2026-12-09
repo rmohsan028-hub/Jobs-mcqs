@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice job-test MCQs with timed quizzes, instant results, and explanations.">
+  <title>PrepPoint — Job Test Practice</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --brand: #155eef;
+      --brand-dark: #1048bd;
+      --line: #e2e8f0;
+      --paper: #ffffff;
+      --bg: #f5f7fb;
+      --green: #16834a;
+      --red: #c13535;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1080px; margin: auto; padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.2rem; font-weight: 850; letter-spacing: -.04em; color: var(--brand); }
+    .logo span { color: var(--ink); }
+    .nav-note { color: var(--muted); font-size: .9rem; }
+    main { max-width: 1080px; margin: auto; padding: 44px 22px 64px; }
+    .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center; margin-bottom: 32px; }
+    .eyebrow { color: var(--brand); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -.055em; line-height: 1.05; margin: 10px 0 14px; }
+    .intro { color: var(--muted); line-height: 1.65; max-width: 600px; }
+    .hero-card { background: #eaf1ff; padding: 25px; border-radius: 20px; }
+    .hero-card strong { display: block; font-size: 1.1rem; margin-bottom: 8px; }
+    .hero-card p { color: #465775; line-height: 1.55; margin: 0; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: 0 8px 25px #17203308; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-bottom: 22px; }
+    label { display: grid; gap: 7px; color: var(--muted); font-size: .85rem; font-weight: 650; }
+    select { min-width: 205px; padding: 11px 36px 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); }
+    .btn { border: 0; border-radius: 10px; background: var(--brand); color: white; padding: 12px 17px; font-weight: 750; transition: .15s; }
+    .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .btn.secondary { background: #eef2f8; color: var(--ink); }
+    .btn.secondary:hover { background: #e2e8f0; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
+    .stat { background: #f8fafc; border: 1px solid var(--line); padding: 15px; border-radius: 12px; }
+    .stat b { display: block; font-size: 1.35rem; }
+    .stat span { color: var(--muted); font-size: .83rem; }
+    .quiz-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .timer { color: var(--ink); font-weight: 800; background: #f1f5f9; padding: 8px 12px; border-radius: 9px; }
+    .timer.warning { color: var(--red); background: #fff0f0; }
+    .progress { height: 8px; background: #e9eef6; border-radius: 9px; overflow: hidden; margin: 17px 0 24px; }
+    .progress div { height: 100%; background: var(--brand); transition: width .2s; }
+    .question { font-size: 1.28rem; line-height: 1.45; margin: 0 0 18px; }
+    .options { display: grid; gap: 10px; }
+    .option { display: flex; gap: 12px; align-items: center; padding: 14px; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); }
+    .option:hover { border-color: #8aafff; background: #f8faff; }
+    .option.selected { border-color: var(--brand); background: #eef4ff; }
+    .letter { width: 27px; height: 27px; display: grid; place-items: center; flex: 0 0 27px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-weight: 750; }
+    .quiz-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
+    .hidden { display: none !important; }
+    .result-score { font-size: 2.5rem; letter-spacing: -.05em; font-weight: 850; }
+    .result-message { color: var(--muted); }
+    .review-item { border-top: 1px solid var(--line); padding: 18px 0; }
+    .review-item p { margin: 0 0 8px; line-height: 1.5; }
+    .correct-text { color: var(--green); font-weight: 700; }
+    .wrong-text { color: var(--red); font-weight: 700; }
+    .explanation { color: var(--muted); font-size: .92rem; margin-top: 8px !important; }
+    footer { max-width: 1080px; margin: auto; padding: 0 22px 30px; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 700px) {
+      main { padding-top: 30px; }
+      .hero { grid-template-columns: 1fr; }
+      .nav-note { display: none; }
+      .panel { padding: 18px; }
+      .stats { grid-template-columns: 1fr; }
+      .controls label, select { width: 100%; }
+      .controls .btn { width: 100%; }
+      .quiz-actions .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">Prep<span>Point</span></div>
+      <div class="nav-note">Practice smart. Build confidence.</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Job test practice</div>
+        <h1>One paper at a time.<br>One step closer.</h1>
+        <p class="intro">Build confidence with focused multiple-choice practice. Choose a subject, take a timed quiz, and learn from every answer.</p>
+      </div>
+      <aside class="hero-card">
+        <strong>How it works</strong>
+        <p>Pick a subject, answer each question, then review your score and explanations. Your progress is saved in this browser.</p>
+      </aside>
+    </section>
+
+    <section id="setup" class="panel">
+      <h2 style="margin:0 0 6px">Start practicing</h2>
+      <p class="intro" style="margin-top:0">Choose a subject and quiz length to begin.</p>
+      <div class="controls">
+        <label>Subject
+          <select id="subject">
+            <option value="All">All subjects</option>
+          </select>
+        </label>
+        <label>Questions
+          <select id="count">
+            <option value="5">5 questions</option>
+            <option value="10">10 questions</option>
+            <option value="20">20 questions</option>
+          </select>
+        </label>
+        <button class="btn" id="start">Start quiz</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="totalQuestions">0</b><span>Practice questions</span></div>
+        <div class="stat"><b id="bestScore">—</b><span>Best score on this device</span></div>
+        <div class="stat"><b>Timed</b><span>One minute per question</span></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel hidden" aria-live="polite">
+      <div class="quiz-head"><span id="quizLabel"></span><span class="timer" id="timer">00:00</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="quiz-actions">
+        <button class="btn secondary" id="prev">Previous</button>
+        <button class="btn" id="next">Next</button>
+      </div>
+    </section>
+
+    <section id="results" class="panel hidden">
+      <div class="eyebrow">Quiz complete</div>
+      <h2 style="margin:8px 0">Your result</h2>
+      <div class="result-score" id="score"></div>
+      <p class="result-message" id="resultMessage"></p>
+      <button class="btn" id="retry">Try another quiz</button>
+      <h3 style="margin:30px 0 4px">Answer review</h3>
+      <div id="review"></div>
+    </section>
+  </main>
+
+  <footer>Practice questions are for study purposes. Check official exam announcements for the syllabus and test format.</footer>
+
+  <script>
+    // Replace these sample questions with your own verified question bank.
+    const questions = [
+      { subject: "English", q: "Choose the correctly spelled word.", options: ["Accomodation", "Accommodation", "Acommodation", "Accommadation"], answer: 1, explanation: "The standard spelling is accommodation, with double c and double m." },
+      { subject: "English", q: "Choose the antonym of “scarce.”", options: ["Rare", "Limited", "Abundant", "Small"], answer: 2, explanation: "Abundant means available in large quantities; it is the opposite of scarce." },
+      { subject: "English", q: "Complete the sentence: “She has lived here ___ 2020.”", options: ["for", "since", "during", "by"], answer: 1, explanation: "Use “since” with a starting point in time." },
+      { subject: "Mathematics", q: "What is 15% of 200?", options: ["20", "25", "30", "35"], answer: 2, explanation: "15% × 200 = 0.15 × 200 = 30." },
+      { subject: "Mathematics", q: "A car travels 180 km in 3 hours. What is its average speed?", options: ["50 km/h", "60 km/h", "70 km/h", "90 km/h"], answer: 1, explanation: "Average speed = distance ÷ time = 180 ÷ 3 = 60 km/h." },
+      { subject: "Mathematics", q: "What is the next number: 3, 6, 12, 24, ___?", options: ["36", "42", "48", "54"], answer: 2, explanation: "Each number doubles, so 24 × 2 = 48." },
+      { subject: "Science", q: "Which gas do plants absorb during photosynthesis?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], answer: 2, explanation: "Plants use carbon dioxide, water, and light to produce sugars during photosynthesis." },
+      { subject: "Science", q: "What is the SI unit of force?", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 1, explanation: "Force is measured in newtons (N)." },
+      { subject: "General Knowledge", q: "Which is the largest ocean on Earth?", options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"], answer: 3, explanation: "The Pacific Ocean is the largest ocean on Earth." },
+      { subject: "General Knowledge", q: "How many sides does a hexagon have?", options: ["Five", "Six", "Seven", "Eight"], answer: 1, explanation: "A hexagon is a six-sided polygon." },
+      { subject: "Computer", q: "Which of these is an input device?", options: ["Monitor", "Printer", "Keyboard", "Speaker"], answer: 2, explanation: "A keyboard sends data into a computer, so it is an input device." },
+      { subject: "Computer", q: "What does URL commonly refer to?", options: ["A web address", "A computer chip", "A file format", "A programming language"], answer: 0, explanation: "A URL is the address used to locate a resource on the web." }
+    ];
+
+    const $ = id => document.getElementById(id);
+    let quizQuestions = [];
+    let answers = [];
+    let current = 0;
+    let secondsLeft = 0;
+    let clock = null;
+
+    const subjects = [...new Set(questions.map(item => item.subject))];
+    subjects.forEach(subject => {
+      const option = document.createElement("option");
+      option.value = subject;
+      option.textContent = subject;
+      $("subject").appendChild(option);
+    });
+    $("totalQuestions").textContent = questions.length;
+    $("bestScore").textContent = localStorage.getItem("preppoint-best") || "—";
+
+    function startQuiz() {
+      clearInterval(clock);
+      const selected = $("subject").value;
+      const pool = questions.filter(item => selected === "All" || item.subject === selected);
+      if (!pool.length) return;
+      const requested = Number($("count").value);
+      quizQuestions = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(requested, pool.length));
+      answers = Array(quizQuestions.length).fill(null);
+      current = 0;
+      secondsLeft = quizQuestions.length * 60;
+      $("setup").classList.add("hidden");
+      $("results").classList.add("hidden");
+      $("quiz").classList.remove("hidden");
+      renderQuestion();
+      updateTimer();
+      clock = setInterval(() => {
+        secondsLeft--;
+        updateTimer();
+        if (secondsLeft <= 0) finishQuiz();
+      }, 1000);
+    }
+
+    function updateTimer() {
+      const mins = Math.floor(secondsLeft / 60).toString().padStart(2, "0");
+      const secs = (secondsLeft % 60).toString().padStart(2, "0");
+      $("timer").textContent = `${mins}:${secs}`;
+      $("timer").classList.toggle("warning", secondsLeft <= 30);
+    }
+
+    function renderQuestion() {
+      const item = quizQuestions[current];
+      $("quizLabel").textContent = `${item.subject} · Question ${current + 1} of ${quizQuestions.length}`;
+      $("question").textContent = item.q;
+      $("progressBar").style.width = `${((current + 1) / quizQuestions.length) * 100}%`;
+      $("options").replaceChildren();
+      item.options.forEach((text, index) => {
+        const button = document.createElement("button");
+        button.className = `option${answers[current] === index ? " selected" : ""}`;
+        button.innerHTML = `<span class="letter">${String.fromCharCode(65 + index)}</span><span></span>`;
+        button.querySelector("span:last-child").textContent = text;
+        button.onclick = () => { answers[current] = index; renderQuestion(); };
+        $("options").appendChild(button);
+      });
+      $("prev").disabled = current === 0;
+      $("next").textContent = current === quizQuestions.length - 1 ? "Finish quiz" : "Next";
+    }
+
+    function finishQuiz() {
+      clearInterval(clock);
+      const correct = quizQuestions.reduce((sum, item, i) => sum + (answers[i] === item.answer ? 1 : 0), 0);
+      const percent = Math.round((correct / quizQuestions.length) * 100);
+      $("quiz").classList.add("hidden");
+      $("results").classList.remove("hidden");
+      $("score").textContent = `${correct} / ${quizQuestions.length} · ${percent}%`;
+      $("resultMessage").textContent = percent >= 80 ? "Great work—review any missed answers to reinforce what you know." :
+        percent >= 50 ? "Good effort. Review the explanations, then try again." :
+        "Keep practicing. Reviewing each explanation can help you improve.";
+      const best = Number(localStorage.getItem("preppoint-best") || 0);
+      if (percent > best) {
+        localStorage.setItem("preppoint-best", percent);
+        $("bestScore").textContent = `${percent}%`;
+      }
+      $("review").replaceChildren();
+      quizQuestions.forEach((item, i) => {
+        const block = document.createElement("div");
+        block.className = "review-item";
+        const chosen = answers[i] === null ? "Not answered" : item.options[answers[i]];
+        const isCorrect = answers[i] === item.answer;
+        block.innerHTML = `<p><strong>${i + 1}. ${escapeHTML(item.q)}</strong></p>`;
+        const result = document.createElement("p");
+        result.className = isCorrect ? "correct-text" : "wrong-text";
+        result.textContent = `${isCorrect ? "Correct" : "Your answer: " + chosen} · Correct answer: ${item.options[item.answer]}`;
+        block.appendChild(result);
+        const explanation = document.createElement("p");
+        explanation.className = "explanation";
+        explanation.textContent = item.explanation;
+        block.appendChild(explanation);
+        $("review").appendChild(block);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHTML(text) {
+      return text.replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
+    $("start").addEventListener("click", startQuiz);
+    $("prev").addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+    $("next").addEventListener("click", () => {
+      if (current < quizQuestions.length - 1) { current++; renderQuestion(); }
+      else finishQuiz();
+    });
+    $("retry").addEventListener("click", () => {
+      $("results").classList.add("hidden");
+      $("setup").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
